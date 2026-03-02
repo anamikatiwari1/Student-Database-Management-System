@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="login-page">
+  <div class="login-box">
+    <h1>🎓 Student Portal</h1>
+    <p>Sign in to your account</p>
+    <div class="error" id="error-msg">Wrong username or password!</div>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login →</button>
+    <div class="hint">Demo: <strong>admin</strong> / <strong>1234</strong></div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">Student<span>DB</span></div>
+    <div class="nav-links">
+      <button onclick="go(0)" class="active">🏠 Home</button>
+      <button onclick="go(1)">📚 Courses</button>
+      <button onclick="go(2)">📝 Grades</button>
+      <button onclick="go(3)">📢 Notice</button>
+      <button onclick="go(4)">👤 Profile</button>
+    </div>
+    <div class="nav-right">
+      <div class="avatar" id="av">A</div>
+      <span class="user-name" id="uname">Anamika</span>
+      <button class="logout" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- SLIDES -->
+  <div class="slides">
+
+    <!-- SLIDE 1: HOME -->
+    <div class="slide active" id="s0">
+      <h2>👋 Welcome Back, <span id="wname">Anamika</span>!</h2>
+      <p class="sub">Here's your quick summary for today</p>
+      <div class="cards">
+
+        <div class="card">
+          <div class="icon">📚</div>
+          <h3>Courses</h3>
+          <div class="num" id="home-courses">6</div>
+          <p>Enrolled this semester</p>
+        </div>
+
+        <div class="card red-border">
+          <div class="icon">📝</div>
+          <h3>Assignments</h3>
+          <input
+            type="number"
+            id="home-assignments"
+            value="3"
+            min="0"
+            oninput="state.assignments = +this.value"
+            class="home-input red">
+          <p>Pending submissions</p>
+          <span class="edit-hint"></span>
+        </div>
+
+        <div class="card green-border">
+          <div class="icon">🎯</div>
+          <h3>GPA</h3>
+          <input
+            type="number"
+            id="home-gpa"
+            value="8.7"
+            min="0"
+            max="10"
+            step="0.1"
+            oninput="state.gpa = +this.value"
+            class="home-input green">
+          <p>Current semester</p>
+          <span class="edit-hint"></span>
+        </div>
+
+        <div class="card orange-border">
+          <div class="icon">📅</div>
+          <h3>Attendance</h3>
+          <input
+            type="text"
+            id="home-attendance"
+            value="92%"
+            oninput="state.attendance = this.value"
+            class="home-input orange">
+          <p>This month</p>
+          <span class="edit-hint"></span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SLIDE 2: COURSES -->
+    <div class="slide" id="s1">
+      <h2>📚 My Courses</h2>
+      <p class="sub" id="courses-sub">Spring Semester 2026 — 6 subjects enrolled</p>
+      <div class="cards wide" id="courses-container"></div>
+    </div>
+
+    <!-- SLIDE 3: GRADES -->
+    <div class="slide" id="s2">
+      <h2>📝 My Grades</h2>
+      <p class="sub">Current semester performance — edit marks to auto-update GPA</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Teacher</th>
+              <th>Marks</th>
+              <th>Grade</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="grades-body"></tbody>
+        </table>
+      </div>
+      <div class="cards three-col" style="margin-top:20px">
+        <div class="card">
+          <h3>Total Marks</h3>
+          <div class="num" id="total-marks">496/600</div>
+        </div>
+        <div class="card green-border">
+          <h3>Percentage</h3>
+          <div class="num green" id="total-pct">82.6%</div>
+        </div>
+        <div class="card red-border">
+          <h3>Overall Grade</h3>
+          <div class="num red" id="overall-grade">A</div>
+        </div>
+      </div>
+      <button onclick="addGrade()"
+        style="margin-top:16px;padding:10px 20px;background:#0f3460;color:white;border:none;border-radius:8px;cursor:pointer;font-size:14px">
+        ➕ Add Subject
+      </button>
+    </div>
+
+    <!-- SLIDE 4: NOTICE BOARD -->
+    <div class="slide" id="s3">
+      <h2>📢 Notice Board</h2>
+      <p class="sub">Important school announcements</p>
+      <div class="notice-list" id="notice-container"></div>
+      <button onclick="addNotice()"
+        style="margin-top:16px;padding:10px 20px;background:#0f3460;color:white;border:none;border-radius:8px;cursor:pointer;font-size:14px">
+        ➕ Add Notice
+      </button>
+    </div>
+
+    <!-- SLIDE 5: PROFILE -->
+    <div class="slide" id="s4">
+      <h2>👤 My Profile</h2>
+      <p class="sub">Click any field to edit</p>
+      <div class="profile-card">
+        <div class="big-avatar" id="big-av">A</div>
+        <div class="profile-info">
+          <h3 id="pname" contenteditable="true" class="editable-inline">Anamika</h3>
+          <p id="profile-sub" contenteditable="true" class="editable-inline">
+            Student ID: STD-2026-042 · Grade 1 · Section A
+          </p>
+          <div class="badge-row">
+            <span class="badge badge-green">Active Student</span>
+            <span class="badge badge-blue">Science Stream</span>
+          </div>
+        </div>
+      </div>
+      <div class="info-grid" id="info-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM BAR -->
+  <div class="bottom-bar">
+    <span id="slide-count">Slide 1 of 5</span>
+    <div class="nav-btns">
+      <button class="prev-btn" id="prev" onclick="go(cur-1)">← Prev</button>
+      <button class="next-btn" id="next" onclick="go(cur+1)">Next →</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
